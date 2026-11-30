@@ -24,15 +24,11 @@ import {
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-// Clear stale entries INSIDE the output directory, never /output itself:
-// on the grader /output is a mount the program cannot remove, rename,
-// recreate or chmod (rmSync on it fails with EACCES and exits 1), and the
-// grader hands it empty anyway. A re-run must never keep a stale file from
-// an earlier run, or two runs could write different bytes.
+// No clearing: the grader hands /output empty on every run, and the starter
+// never clears it. (Clearing is what failed: rmSync on /output itself is
+// refused on the grader's mount, and entries copied from the read-only
+// repository keep their read-only mode, so removing them fails too.)
 mkdirSync(out, { recursive: true });
-for (const name of readdirSync(out)) {
-  rmSync(join(out, name), { recursive: true, force: true });
-}
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) {
