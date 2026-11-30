@@ -12,7 +12,7 @@
 // The program is deterministic: it copies files and builds the dossier from
 // their bytes only, so two runs write identical output.
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -24,6 +24,9 @@ import {
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
+// Clear the output directory first: a re-run must never keep a stale file
+// from an earlier run, or two runs could write different bytes.
+rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
@@ -46,7 +49,14 @@ const caps: DossierCaps = {
 };
 
 try {
-  writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
+  const dossier = buildDossier(out, caps);
+  writeFileSync(join(out, 'dossier.json'), dossier);
+  // A short receipt for a local run: what the program wrote.
+  const shots = readdirSync(join(out, 'screenshots')).filter((n) => !n.startsWith('.'));
+  const shotBytes = shots.reduce((sum, n) => sum + statSync(join(out, 'screenshots', n)).size, 0);
+  console.log(
+    `main.ts: wrote ${dossier.length} dossier bytes, ${shots.length} screenshots (${shotBytes} bytes) to ${out}`,
+  );
 } catch (err) {
   if (err instanceof DossierError) {
     console.error(`main.ts: no dossier.json written: ${err.message}`);
