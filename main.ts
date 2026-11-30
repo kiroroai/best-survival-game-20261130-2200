@@ -24,10 +24,15 @@ import {
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
-// Clear the output directory first: a re-run must never keep a stale file
-// from an earlier run, or two runs could write different bytes.
-rmSync(out, { recursive: true, force: true });
+// Clear stale entries INSIDE the output directory, never /output itself:
+// on the grader /output is a mount the program cannot remove, rename,
+// recreate or chmod (rmSync on it fails with EACCES and exits 1), and the
+// grader hands it empty anyway. A re-run must never keep a stale file from
+// an earlier run, or two runs could write different bytes.
 mkdirSync(out, { recursive: true });
+for (const name of readdirSync(out)) {
+  rmSync(join(out, name), { recursive: true, force: true });
+}
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) {
