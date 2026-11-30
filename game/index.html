@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Hollow: a survival game</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="game" width="1280" height="720" aria-label="Emberfall Hollow game world"></canvas>
+
+<header class="hud-top-left">
+  <h1>Emberfall Hollow</h1>
+  <p class="sub"><span id="hud-day">Day 1 of 3</span> <span id="hud-clock">Morning</span></p>
+  <div class="clock-bar" aria-label="Time of day"><div id="clock-fill"></div></div>
+</header>
+
+<div class="hud-top-right" aria-label="Survival meters">
+  <div class="meter"><label for="health-fill">Health</label><div class="bar"><div id="health-fill"></div></div><span id="health-num">100</span></div>
+  <div class="meter"><label for="hunger-fill">Hunger</label><div class="bar hunger"><div id="hunger-fill"></div></div><span id="hunger-num">100</span></div>
+  <p id="hud-warmth" class="warmth">Warm daylight</p>
+</div>
+
+<div id="banner" class="banner hidden" role="status"></div>
+
+<aside class="objectives" aria-label="Objectives">
+  <h2>To survive</h2>
+  <ul id="objective-list"></ul>
+</aside>
+
+<div class="hud-bottom">
+  <ul id="event-log" class="event-log" aria-label="Event log"></ul>
+  <p id="hint" class="hint">WASD to move. E gathers. C opens crafting.</p>
+  <div class="inventory" aria-label="Inventory">
+    <div class="slot"><span class="icon wood" aria-hidden="true"></span>Wood <b id="inv-wood">0</b></div>
+    <div class="slot"><span class="icon stone" aria-hidden="true"></span>Stone <b id="inv-stone">0</b></div>
+    <div class="slot"><span class="icon berry" aria-hidden="true"></span>Berries <b id="inv-berry">0</b></div>
+    <div class="slot"><span class="icon fiber" aria-hidden="true"></span>Fiber <b id="inv-fiber">0</b></div>
+    <div class="slot"><span class="icon stew" aria-hidden="true"></span>Stew <b id="inv-stew">0</b></div>
+    <button id="eat-berry" type="button">Eat berry (F)</button>
+    <button id="eat-stew" type="button">Eat stew (G)</button>
+  </div>
+</div>
+
+<section id="craft-panel" class="craft-panel" aria-label="Crafting">
+  <h2>Craft <span class="key">C</span></h2>
+  <div class="recipes">
+    <button type="button" data-craft="axe">Axe <span>2 wood, 1 stone</span><span class="key">1</span></button>
+    <button type="button" data-craft="torch">Torch <span>1 wood, 1 fiber</span><span class="key">2</span></button>
+    <button type="button" data-craft="campfire">Campfire <span>3 wood, 2 stone</span><span class="key">3</span></button>
+    <button type="button" data-craft="shelter">Shelter <span>6 wood, 4 fiber</span><span class="key">4</span></button>
+    <button type="button" data-craft="stew">Berry stew <span>3 berries, 1 wood</span><span class="key">5</span></button>
+  </div>
+</section>
+
+<div id="overlay" class="overlay hidden" role="dialog" aria-labelledby="overlay-title">
+  <div class="overlay-card">
+    <h2 id="overlay-title"></h2>
+    <p id="overlay-text"></p>
+    <button id="overlay-button" type="button">Play again (R)</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+/* Hallmark stamp: Emberfall Hollow HUD · theme: field journal (custom) · genre: playful · shape: game HUD over canvas */
+:root {
+  --pine: #2f5230;
+  --moss: #557032;
+  --bark: #5a3d24;
+  --earth: #8a6b45;
+  --ember: #e86a1c;
+  --gold: #f7c948;
+  --cream: #f2ead8;
+  --ink: #1d2417;
+  --panel: rgba(24, 30, 18, 0.85);
+  --panel-line: #6b7a52;
+  --health: #6fa34a;
+  --hunger: #d99a2b;
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; overflow-x: clip; height: 100%; }
+body {
+  background: #20261a;
+  color: var(--cream);
+  font-family: var(--sans);
+  font-size: 14px;
+}
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+.hidden { display: none !important; }
+button { font-family: var(--sans); cursor: pointer; }
+button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+button:disabled { cursor: not-allowed; opacity: 0.45; }
+
+.hud-top-left {
+  position: fixed; top: 14px; left: 16px; z-index: 5;
+  background: var(--panel); border: 1px solid var(--panel-line);
+  border-radius: 8px; padding: 10px 14px; min-width: 230px;
+}
+.hud-top-left h1 {
+  margin: 0; font-family: var(--serif); font-size: 26px; line-height: 1.1;
+  color: var(--cream); font-weight: 700; letter-spacing: 0.01em;
+}
+.hud-top-left .sub { margin: 4px 0 8px; font-size: 13px; color: #d8d2bd; }
+.hud-top-left .sub span + span::before { content: "· "; color: var(--gold); }
+.clock-bar { height: 8px; background: #10150c; border-radius: 4px; overflow: hidden; }
+.clock-bar #clock-fill { height: 100%; width: 10%; background: var(--gold); }
+
+.hud-top-right {
+  position: fixed; top: 14px; right: 16px; z-index: 5; width: 260px;
+  background: var(--panel); border: 1px solid var(--panel-line);
+  border-radius: 8px; padding: 10px 14px;
+}
+.meter { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.meter label { width: 52px; font-size: 13px; }
+.meter .bar { flex: 1; height: 12px; background: #10150c; border-radius: 6px; overflow: hidden; }
+.meter .bar div { height: 100%; }
+#health-fill { background: var(--health); width: 100%; }
+#hunger-fill { background: var(--hunger); width: 100%; }
+.meter span { width: 28px; text-align: right; font-variant-numeric: tabular-nums; }
+.warmth { margin: 6px 0 0; font-size: 12px; color: var(--gold); }
+
+.banner {
+  position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 6;
+  background: var(--ember); color: #fff7e8; font-weight: 700; font-size: 15px;
+  padding: 8px 18px; border-radius: 8px;
+}
+
+.objectives {
+  position: fixed; top: 132px; left: 16px; z-index: 5; width: 230px;
+  background: var(--panel); border: 1px solid var(--panel-line);
+  border-radius: 8px; padding: 10px 14px;
+}
+.objectives h2, .craft-panel h2 {
+  margin: 0 0 6px; font-family: var(--serif); font-size: 16px; color: var(--cream);
+}
+.objectives ul { margin: 0; padding-left: 0; list-style: none; }
+.objectives li { font-size: 13px; padding: 2px 0; color: #d8d2bd; }
+.objectives li.done { color: var(--health); text-decoration: line-through; }
+
+.hud-bottom { position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; pointer-events: none; }
+.event-log {
+  position: absolute; left: 16px; bottom: 14px; margin: 0; padding: 0;
+  list-style: none; max-width: 340px;
+}
+.event-log li {
+  background: var(--panel); border-radius: 6px; padding: 4px 10px;
+  margin-top: 4px; font-size: 12px; color: #d8d2bd;
+}
+.hint {
+  position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%);
+  margin: 0; background: var(--panel); border-radius: 6px; padding: 6px 12px;
+  font-size: 13px; white-space: nowrap;
+}
+.inventory {
+  position: absolute; right: 16px; bottom: 14px; display: flex; gap: 6px;
+  align-items: center; pointer-events: auto; flex-wrap: wrap; justify-content: flex-end;
+  max-width: 430px;
+}
+.inventory .slot {
+  background: var(--panel); border: 1px solid var(--panel-line); border-radius: 6px;
+  padding: 6px 9px; font-size: 12px; display: flex; align-items: center; gap: 6px;
+}
+.inventory .slot b { font-variant-numeric: tabular-nums; }
+.icon { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.icon.wood { background: var(--bark); }
+.icon.stone { background: #9a968c; }
+.icon.berry { background: #c23b4e; border-radius: 50%; }
+.icon.fiber { background: #c9a86a; }
+.icon.stew { background: var(--ember); border-radius: 50%; }
+.inventory button, .craft-panel button {
+  background: var(--cream); color: var(--ink); border: 1px solid var(--cream);
+  border-radius: 6px; padding: 6px 10px; font-size: 12px; font-weight: 600;
+}
+.inventory button:hover, .craft-panel button:hover:not(:disabled) { background: var(--gold); border-color: var(--gold); }
+
+.craft-panel {
+  position: fixed; right: 16px; top: 50%; transform: translateY(-50%); z-index: 5;
+  width: 210px; background: var(--panel); border: 1px solid var(--panel-line);
+  border-radius: 8px; padding: 10px 12px;
+}
+.craft-panel .recipes { display: none; flex-direction: column; gap: 6px; }
+.craft-panel.open .recipes { display: flex; }
+.craft-panel h2 { display: flex; justify-content: space-between; align-items: center; }
+.craft-panel button { text-align: left; display: flex; justify-content: space-between; gap: 6px; }
+.craft-panel button span { font-weight: 400; font-size: 11px; color: #4a3a22; }
+.craft-panel button span.key { color: var(--gold); }
+.craft-panel button.owned { background: var(--health); border-color: var(--health); color: #fff; }
+.craft-panel button.owned span { color: #eaf3e2; }
+.key {
+  display: inline-block; min-width: 18px; text-align: center;
+  background: #10150c; color: var(--gold); border-radius: 4px;
+  padding: 1px 5px; font-size: 11px; font-weight: 700;
+}
+
+.overlay {
+  position: fixed; inset: 0; z-index: 10; display: flex;
+  align-items: center; justify-content: center; background: rgba(10, 14, 8, 0.72);
+}
+.overlay-card {
+  background: var(--panel); border: 1px solid var(--panel-line); border-radius: 12px;
+  padding: 28px 32px; max-width: 420px; text-align: center;
+}
+.overlay-card h2 { font-family: var(--serif); font-size: 28px; margin: 0 0 10px; }
+.overlay-card p { margin: 0 0 18px; color: #d8d2bd; line-height: 1.5; }
+.overlay-card button {
+  background: var(--ember); color: #fff7e8; border: 1px solid var(--ember);
+  border-radius: 8px; padding: 10px 20px; font-size: 15px; font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .objectives { display: none; }
+  .craft-panel { top: auto; bottom: 86px; transform: none; }
+  .hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
